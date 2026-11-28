@@ -39,9 +39,9 @@ export const CreateProductPage: React.FC = () => {
         },
     });
 
-    const onSubmit = async (data: CreateProductFormData) => {
-        try {
-            const created = await createProductMutation.mutateAsync({
+    const onSubmit = (data: CreateProductFormData) => {
+        createProductMutation.mutate(
+            {
                 title: data.title,
                 brand: data.brand,
                 category: data.category,
@@ -49,12 +49,13 @@ export const CreateProductPage: React.FC = () => {
                 stock: Number(data.stock),
                 description: data.description,
                 thumbnail: data.thumbnail || undefined,
-            });
-
-            navigate(`/products/${created.id}`);
-        } catch {
-            //
-        }
+            },
+            {
+                onSuccess: (created) => {
+                    navigate(`/products/${created.id}`);
+                },
+            }
+        );
     };
 
     return (

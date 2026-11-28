@@ -54,22 +54,24 @@ export const CartPage: React.FC = () => {
         },
     });
 
-    const onSubmit = async (data: CheckoutFormData) => {
+    const onSubmit = (data: CheckoutFormData) => {
         if (items.length === 0) return;
 
-        try {
-            const confirmation = await checkoutMutation.mutateAsync({
+        checkoutMutation.mutate(
+            {
                 items,
                 customer: {
                     ...data,
                     comment: data.comment || undefined,
                 },
-            });
-            setConfirmedOrder(confirmation);
-            reset();
-        } catch {
-
-        }
+            },
+            {
+                onSuccess: (confirmation) => {
+                    setConfirmedOrder(confirmation);
+                    reset();
+                },
+            }
+        );
     };
 
     const handleRemoveItem = (productId: number, title: string) => {
