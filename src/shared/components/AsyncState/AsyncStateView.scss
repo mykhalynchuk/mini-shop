@@ -1,0 +1,74 @@
+.async-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  &--error {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-soft);
+  }
+
+  &__spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: async-state-spin 0.75s linear infinite;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--color-text);
+  }
+
+  &__description {
+    margin: 0;
+    max-width: 440px;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+  }
+
+  &__btn {
+    margin-top: 0.25rem;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &--retry {
+      background-color: var(--color-danger);
+      color: #ffffff;
+
+      &:hover {
+        background-color: var(--color-danger-hover);
+      }
+    }
+
+    &--primary {
+      background-color: var(--color-primary);
+      color: #ffffff;
+
+      &:hover {
+        background-color: var(--color-primary-hover);
+      }
+    }
+  }
+}
+
+@keyframes async-state-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
