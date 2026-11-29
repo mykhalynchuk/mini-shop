@@ -58,8 +58,7 @@ export const WishlistPage: React.FC = () => {
                 <div>
                     <h1 className="wishlist-page__title">Обрані товари</h1>
                     <p className="wishlist-page__subtitle">
-                        Збережено позицій: {wishlistItems.length} (зберігається локально у
-                        браузері)
+                        Збережено позицій: {wishlistItems.length}
                     </p>
                 </div>
 

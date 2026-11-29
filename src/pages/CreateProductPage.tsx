@@ -69,8 +69,7 @@ export const CreateProductPage: React.FC = () => {
             <div className="create-product__card">
                 <h1 className="create-product__title">Додати новий товар</h1>
                 <p className="create-product__subtitle">
-                    Товар відправляється через <code>POST /products/add</code> і одразу
-                    синхронізується з кешем TanStack Query.
+                    Заповніть характеристики товару, щоб додати його до каталогу.
                 </p>
 
                 {isCategoriesError && (

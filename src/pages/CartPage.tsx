@@ -166,7 +166,7 @@ export const CartPage: React.FC = () => {
                 <div>
                     <h1 className="cart-page__title">Кошик</h1>
                     <p className="cart-page__subtitle">
-                        Товарів у кошику: {totalItems} (зберігається локально)
+                        Товарів у кошику: {totalItems}
                     </p>
                 </div>
 

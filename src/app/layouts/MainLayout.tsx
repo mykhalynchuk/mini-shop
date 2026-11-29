@@ -89,8 +89,8 @@ export const MainLayout: React.FC = () => {
 
             <footer className="main-layout__footer">
                 <div className="main-layout__footer-inner">
-                    <span>Mini Shop • React 19, TanStack Query & Zustand</span>
-                    <span>Дані: DummyJSON REST API</span>
+                    <span>© 2026 Mini Shop</span>
+                    <span>Інтернет-магазин • Демо-каталог</span>
                 </div>
             </footer>
 
